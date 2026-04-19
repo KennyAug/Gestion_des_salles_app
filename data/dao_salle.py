@@ -45,10 +45,24 @@ class DataSalle:
         crs.execute("SELECT * FROM salle WHERE code = %s",
                     (code,)
         )
-        row = crs.fetchone()
+        ligne = crs.fetchone()
         crs.close()
         con.close()
-        return row
+        return ligne
+    def get_salles(self):
+        con = self.get_connection()
+        crs = con.cursor()
+        crs.execute("SELECT * FROM salle")
+        lignes = crs.fetchall()
+        salles = []
+        for l in lignes:
+            s = Salle(l[0], l[1], l[2], l[3])
+            salles.append(s)
+        crs.close()
+        con.close()
+        return salles
+
+
 
 
 
