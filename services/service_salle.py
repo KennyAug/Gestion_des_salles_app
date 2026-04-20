@@ -34,7 +34,15 @@ class ServiceSalle:
 
     def rechercher_salle(self, code):
         if code:
-            self.dao_salle.update_salle(code)
+            self.dao_salle.get_salle(code)
             return True
         else:
             return False, "Code non valide"
+
+    def recuperer_salles(self):
+        salles = self.dao_salle.get_salles()
+
+        if salles:
+            return salles
+        else:
+            return False, "Aucune salle"
