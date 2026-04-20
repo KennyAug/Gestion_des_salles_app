@@ -76,3 +76,16 @@ class ViewSalle(ctk.CTk):
         for salle in salles:
             self.treeview.insert("", "end", values=(salle.code, salle.description, salle.categorie, salle.capacite))
 
+    def remplir_champs(self, event):
+        selected = self.treeview.focus()
+        values = self.treeview.item(selected, "values")
+        if values:
+            self.entry_code.delete(0, "end")
+            self.entry_code.insert(0, values[0])
+            self.entry_description.delete(0, "end")
+            self.entry_description.insert(0, values[1])
+            self.entry_categorie.delete(0, "end")
+            self.entry_categorie.insert(0, values[2])
+            self.entry_capacite.delete(0, "end")
+            self.entry_capacite.insert(0, values[3])
+
