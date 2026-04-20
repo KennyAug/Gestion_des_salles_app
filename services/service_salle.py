@@ -15,4 +15,13 @@ class ServiceSalle:
         else:
             return False, "Tous les champs doit être remplis"
 
+    def modifier_salle(self, salle):
+        if salle.code and salle.description and salle.categorie and salle.capacite:
+            if salle.capacite >= 1:
+                self.dao_salle.update_salle(salle)
+                return True
+            else:
+                return False, "Erreur : Capacité inférieur à 1"
+        else:
+            return False, "Tous les champs doit être remplis"
 
