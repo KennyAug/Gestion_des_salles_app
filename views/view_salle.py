@@ -13,7 +13,7 @@ class ViewSalle(ctk.CTk):
         self.creer_frame_informations()
         self.creer_frame_actions()
         self.creer_frame_liste()
-        self.charger_salles()
+        self.lister_salles()
 
     def creer_frame_informations(self):
         self.frame_info = ctk.CTkFrame(self)
@@ -52,32 +52,35 @@ class ViewSalle(ctk.CTk):
         self.btn_rechercher.grid(row=0, column=3, padx=10, pady=5)
 
     def creer_frame_liste(self):
-        self.frame_liste = ctk.CTkFrame(self)
-        self.frame_liste.pack(pady=10, padx=10, fill="both", expand=True)
+        self.cadreList = ctk.CTkFrame(self, corner_radius=10, width=400)
+        self.cadreList.pack(pady=10, padx=10)
 
-        self.treeview = ttk.Treeview(
-            self.frame_liste,
-            columns=("code", "description", "categorie", "capacite"),
-            show="headings"
-        )
-        self.treeview.heading("code", text="Code")
-        self.treeview.heading("description", text="Description")
-        self.treeview.heading("categorie", text="Catégorie")
-        self.treeview.heading("capacite", text="Capacité")
-        self.treeview.pack(fill="both", expand=True)
+        self.treeList = ttk.Treeview(self.cadreList, columns=("code", "description", "categorie", "capacite"),
+                                     show="headings")
 
-        self.treeview.bind("<<TreeviewSelect>>", self.remplir_champs)
+        self.treeList.heading("code", text="CODE")
+        self.treeList.heading("description", text="Description")
+        self.treeList.heading("categorie", text="Catégorie")
+        self.treeList.heading("capacite", text="Capacité")
 
-    def charger_salles(self):
-        for row in self.treeview.get_children():
-            self.treeview.delete(row)
-        salles = self.service_salle.recuperer_salles()
-        for salle in salles:
-            self.treeview.insert("", "end", values=(salle.code, salle.description, salle.categorie, salle.capacite))
+        self.treeList.column("code", width=50)
+        self.treeList.column("description", width=150)
+        self.treeList.column("categorie", width=100)
+        self.treeList.column("capacite", width=100)
+
+        self.treeList.pack(expand=True, fill="both", padx=10, pady=10)
+        self.treeList.bind("<<TreeviewSelect>>", self.remplir_champs)
+
+
+    def lister_salles(self):
+        self.treeList.delete(*self.treeList.get_children())
+        liste = self.service_salle.recuperer_salles()
+        for s in liste:
+            self.treeList.insert("", "end", values=(s.code, s.description, s.categorie, s.capacite))
 
     def remplir_champs(self, event):
-        selected = self.treeview.focus()
-        values = self.treeview.item(selected, "values")
+        selected = self.treeList.focus()
+        values = self.treeList.item(selected, "values")
         if values:
             self.entry_code.delete(0, "end")
             self.entry_code.insert(0, values[0])
@@ -97,7 +100,7 @@ class ViewSalle(ctk.CTk):
         )
         resultat, message = self.service_salle.ajouter_salle(salle)
         messagebox.showinfo("Ajouter", message)
-        self.charger_salles()
+        self.lister_salles()
 
     def supprimer_salle(self):
         code = self.entry_code.get()
@@ -106,7 +109,7 @@ class ViewSalle(ctk.CTk):
             messagebox.showinfo("Supprimer", "Salle supprimée avec succès")
         else:
             messagebox.showerror("Supprimer", "Erreur : Code non valide")
-        self.charger_salles()
+        self.lister_salles()
 
     def modifier_salle(self):
         salle = Salle(
@@ -115,12 +118,12 @@ class ViewSalle(ctk.CTk):
             self.entry_categorie.get(),
             self.entry_capacite.get()
         )
-        resultat = self.service_salle.modifier_salle(salle)
+        resultat, message = self.service_salle.modifier_salle(salle)  # ← unpack tuple
         if resultat:
-            messagebox.showinfo("Modifier", "Salle modifiée avec succès")
+            messagebox.showinfo("Modifier", message)
         else:
-            messagebox.showerror("Modifier", "Erreur lors de la modification")
-        self.charger_salles()
+            messagebox.showerror("Modifier", message)
+        self.lister_salles()
 
     def rechercher_salle(self):
         code = self.entry_code.get()
@@ -134,3 +137,5 @@ class ViewSalle(ctk.CTk):
             self.entry_capacite.insert(0, salle.capacite)
         else:
             messagebox.showerror("Rechercher", "Salle non trouvée")
+
+
