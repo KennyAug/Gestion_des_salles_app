@@ -25,3 +25,9 @@ class ServiceSalle:
         else:
             return False, "Tous les champs doit être remplis"
 
+    def supprimer_salle(self, code):
+        if code:
+            self.dao_salle.delete_salle(code)
+            return True
+        else:
+            return False, "Code non valide"
