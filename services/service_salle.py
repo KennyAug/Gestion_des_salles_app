@@ -31,3 +31,10 @@ class ServiceSalle:
             return True
         else:
             return False, "Code non valide"
+
+    def rechercher_salle(self, code):
+        if code:
+            self.dao_salle.update_salle(code)
+            return True
+        else:
+            return False, "Code non valide"
