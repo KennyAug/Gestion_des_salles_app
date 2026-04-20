@@ -89,3 +89,14 @@ class ViewSalle(ctk.CTk):
             self.entry_capacite.delete(0, "end")
             self.entry_capacite.insert(0, values[3])
 
+    def ajouter_salle(self):
+        salle = Salle(
+            self.entry_code.get(),
+            self.entry_description.get(),
+            self.entry_categorie.get(),
+            self.entry_capacite.get()
+        )
+        resultat, message = self.service_salle.ajouter_salle(salle)
+        messagebox.showinfo("Ajouter", message)
+        self.charger_salles()
+
