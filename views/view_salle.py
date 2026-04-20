@@ -35,3 +35,20 @@ class ViewSalle(ctk.CTk):
         self.entry_capacite = ctk.CTkEntry(self.frame_info)
         self.entry_capacite.grid(row=3, column=1, padx=10, pady=5)
 
+    def creer_frame_actions(self):
+        self.frame_actions = ctk.CTkFrame(self)
+        self.frame_actions.pack(pady=10, padx=10, fill="x")
+
+        # Step 4 : command= associé après création des méthodes
+        self.btn_ajouter = ctk.CTkButton(self.frame_actions, text="Ajouter", command=self.ajouter_salle)
+        self.btn_ajouter.grid(row=0, column=0, padx=10, pady=5)
+
+        self.btn_modifier = ctk.CTkButton(self.frame_actions, text="Modifier", command=self.modifier_salle)
+        self.btn_modifier.grid(row=0, column=1, padx=10, pady=5)
+
+        self.btn_supprimer = ctk.CTkButton(self.frame_actions, text="Supprimer", command=self.supprimer_salle)
+        self.btn_supprimer.grid(row=0, column=2, padx=10, pady=5)
+
+        self.btn_rechercher = ctk.CTkButton(self.frame_actions, text="Rechercher", command=self.rechercher_salle)
+        self.btn_rechercher.grid(row=0, column=3, padx=10, pady=5)
+
