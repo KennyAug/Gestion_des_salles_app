@@ -52,3 +52,20 @@ class ViewSalle(ctk.CTk):
         self.btn_rechercher = ctk.CTkButton(self.frame_actions, text="Rechercher", command=self.rechercher_salle)
         self.btn_rechercher.grid(row=0, column=3, padx=10, pady=5)
 
+    def creer_frame_liste(self):
+        self.frame_liste = ctk.CTkFrame(self)
+        self.frame_liste.pack(pady=10, padx=10, fill="both", expand=True)
+
+        self.treeview = ttk.Treeview(
+            self.frame_liste,
+            columns=("code", "description", "categorie", "capacite"),
+            show="headings"
+        )
+        self.treeview.heading("code", text="Code")
+        self.treeview.heading("description", text="Description")
+        self.treeview.heading("categorie", text="Catégorie")
+        self.treeview.heading("capacite", text="Capacité")
+        self.treeview.pack(fill="both", expand=True)
+
+        self.treeview.bind("<<TreeviewSelect>>", self.remplir_champs)
+
