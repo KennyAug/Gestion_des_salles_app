@@ -4,6 +4,8 @@ class Salle:
         self.description = description
         self.categorie = categorie
         self.capacite = capacite
+    def __str__(self):
+        return f"Code: {self.code}, Nom: {self.description}, Categorie : {self.categorie}, Capacite: {self.capacite} "
 
-def afficher_infos(self):
-    print(f"Code: {self.code}, Nom: {self.description}, Categorie : {self.categorie}, Capacite: {self.capacite} ")
+    def afficher_infos(self):
+        print(self)

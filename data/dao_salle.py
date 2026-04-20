@@ -28,7 +28,7 @@ class DataSalle:
         crs = con.cursor()
         crs.execute(
             "UPDATE salle SET description = %s, categorie = %s, capacite = %s WHERE code = %s",
-            (salle.description, salle.capacite, salle.categorie, salle.code)
+            (salle.description,  salle.categorie, salle.capacite, salle.code)
         )
         con.commit()
         crs.close()
@@ -39,16 +39,21 @@ class DataSalle:
         crs.execute("DELETE FROM salle WHERE code = %s",
                     (code,)
         )
+        con.commit()
+        crs.close()
+        con.close()
+
     def get_salle(self, code):
         con = self.get_connection()
         crs = con.cursor()
-        crs.execute("SELECT * FROM salle WHERE code = %s",
-                    (code,)
-        )
+        crs.execute("SELECT * FROM salle WHERE code = %s", (code,))
         ligne = crs.fetchone()
         crs.close()
         con.close()
-        return ligne
+        if ligne:
+            return Salle(ligne[0], ligne[1], ligne[2], ligne[3])
+        else:
+            return None
     def get_salles(self):
         con = self.get_connection()
         crs = con.cursor()

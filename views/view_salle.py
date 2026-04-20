@@ -39,7 +39,6 @@ class ViewSalle(ctk.CTk):
         self.frame_actions = ctk.CTkFrame(self)
         self.frame_actions.pack(pady=10, padx=10, fill="x")
 
-        # Step 4 : command= associé après création des méthodes
         self.btn_ajouter = ctk.CTkButton(self.frame_actions, text="Ajouter", command=self.ajouter_salle)
         self.btn_ajouter.grid(row=0, column=0, padx=10, pady=5)
 
@@ -107,6 +106,20 @@ class ViewSalle(ctk.CTk):
             messagebox.showinfo("Supprimer", "Salle supprimée avec succès")
         else:
             messagebox.showerror("Supprimer", "Erreur : Code non valide")
+        self.charger_salles()
+
+    def modifier_salle(self):
+        salle = Salle(
+            self.entry_code.get(),
+            self.entry_description.get(),
+            self.entry_categorie.get(),
+            self.entry_capacite.get()
+        )
+        resultat = self.service_salle.modifier_salle(salle)
+        if resultat:
+            messagebox.showinfo("Modifier", "Salle modifiée avec succès")
+        else:
+            messagebox.showerror("Modifier", "Erreur lors de la modification")
         self.charger_salles()
 
     def rechercher_salle(self):
