@@ -69,3 +69,10 @@ class ViewSalle(ctk.CTk):
 
         self.treeview.bind("<<TreeviewSelect>>", self.remplir_champs)
 
+    def charger_salles(self):
+        for row in self.treeview.get_children():
+            self.treeview.delete(row)
+        salles = self.service_salle.recuperer_salles()
+        for salle in salles:
+            self.treeview.insert("", "end", values=(salle.code, salle.description, salle.categorie, salle.capacite))
+
