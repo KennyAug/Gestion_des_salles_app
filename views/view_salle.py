@@ -100,3 +100,11 @@ class ViewSalle(ctk.CTk):
         messagebox.showinfo("Ajouter", message)
         self.charger_salles()
 
+    def supprimer_salle(self):
+        code = self.entry_code.get()
+        resultat = self.service_salle.supprimer_salle(code)
+        if resultat:
+            messagebox.showinfo("Supprimer", "Salle supprimée avec succès")
+        else:
+            messagebox.showerror("Supprimer", "Erreur : Code non valide")
+        self.charger_salles()
